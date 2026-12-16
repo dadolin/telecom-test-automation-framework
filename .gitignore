@@ -1,0 +1,17 @@
+# Maven derleme çıktıları
+target/
+
+# IntelliJ ayarları
+.idea/
+*.iml
+
+# Test çıktıları
+screenshots/
+allure-results/
+allure-report/
+test-output/
+logs/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
