@@ -12,14 +12,14 @@ public class JavaScriptAlertTest  extends BaseTest {
 
     @Test
     public void clickAlert(){
-        driver.get("https://the-internet.herokuapp.com/javascript_alerts?utm_source=chatgpt.com");
+        getDriver().get("https://the-internet.herokuapp.com/javascript_alerts?utm_source=chatgpt.com");
 
 
         //alert butonuna tıkla
-        driver.findElement(By.cssSelector("button[onclick='jsAlert()']")).click();
+        getDriver().findElement(By.cssSelector("button[onclick='jsAlert()']")).click();
 
         //alert penceresinin açılmasını bekle
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
 
         //alert mesajını oku
@@ -30,16 +30,16 @@ public class JavaScriptAlertTest  extends BaseTest {
         //ok butonu
         alert.accept();
 
-        String result = driver.findElement(By.id("result")).getText();
+        String result = getDriver().findElement(By.id("result")).getText();
         Assert.assertEquals(result, "You successfully clicked an alert");
     }
 
     @Test
     public void cancelAlert(){
-        driver.get("https://the-internet.herokuapp.com/javascript_alerts?utm_source=chatgpt.com");
-        driver.findElement(By.cssSelector("button[onclick='jsConfirm()']")).click();
+        getDriver().get("https://the-internet.herokuapp.com/javascript_alerts?utm_source=chatgpt.com");
+        getDriver().findElement(By.cssSelector("button[onclick='jsConfirm()']")).click();
 
-        WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(getDriver(),Duration.ofSeconds(10));
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
 
         String actualMessage = alert.getText();
@@ -47,7 +47,7 @@ public class JavaScriptAlertTest  extends BaseTest {
         Assert.assertEquals(actualMessage, "I am a JS Confirm");
 
         alert.dismiss();
-        String result = driver.findElement(By.id("result")).getText();
+        String result = getDriver().findElement(By.id("result")).getText();
         Assert.assertEquals(result, "You clicked: Cancel");
 
 
@@ -55,10 +55,10 @@ public class JavaScriptAlertTest  extends BaseTest {
 
         @Test
         public void promptAlert(){
-            driver.get("https://the-internet.herokuapp.com/javascript_alerts?utm_source=chatgpt.com");
-            driver.findElement(By.cssSelector("button[onclick='jsPrompt()']")).click();
+            getDriver().get("https://the-internet.herokuapp.com/javascript_alerts?utm_source=chatgpt.com");
+            getDriver().findElement(By.cssSelector("button[onclick='jsPrompt()']")).click();
 
-            WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(10));
+            WebDriverWait wait = new WebDriverWait(getDriver(),Duration.ofSeconds(10));
             Alert alert = wait.until(ExpectedConditions.alertIsPresent());
 
             String actualMessage = alert.getText();
@@ -67,7 +67,7 @@ public class JavaScriptAlertTest  extends BaseTest {
             alert.sendKeys("Telecom Test");
             alert.accept();
 
-            String result = driver.findElement(By.id("result")).getText();
+            String result = getDriver().findElement(By.id("result")).getText();
             Assert.assertEquals(result, "You entered: Telecom Test");
 
 

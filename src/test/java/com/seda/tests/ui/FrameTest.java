@@ -11,13 +11,13 @@ import org.testng.annotations.Test;
 public class FrameTest extends BaseTest {
     @Test
     public void clearIframeTest() {
-        driver.get("https://the-internet.herokuapp.com/iframe");
+        getDriver().get("https://the-internet.herokuapp.com/iframe");
 
-        driver.switchTo().frame("mce_0_ifr");
-        driver.findElement(By.id("tinymce")).clear();
-        driver.findElement(By.id("tinymce")).sendKeys("TUBITAK Test Engineer");
-        String text = driver.findElement(By.id("tinymce")).getText();
-        driver.switchTo().defaultContent();
+        getDriver().switchTo().frame("mce_0_ifr");
+        getDriver().findElement(By.id("tinymce")).clear();
+        getDriver().findElement(By.id("tinymce")).sendKeys("TUBITAK Test Engineer");
+        String text = getDriver().findElement(By.id("tinymce")).getText();
+        getDriver().switchTo().defaultContent();
 
 
         Assert.assertEquals(text,"TUBITAK Test Engineer");
@@ -26,29 +26,29 @@ public class FrameTest extends BaseTest {
     }
     @Test
     public void windowTest(){
-        driver.get("https://the-internet.herokuapp.com/windows");
+        getDriver().get("https://the-internet.herokuapp.com/windows");
 
         //Ana pencerenin idsini alma
-        String mainWindow= driver.getWindowHandle();
+        String mainWindow= getDriver().getWindowHandle();
 
-        driver.findElement(By.linkText("Click Here")).click();
+        getDriver().findElement(By.linkText("Click Here")).click();
 
         //tum pencere idleri
-        Set <String> allWindows = driver.getWindowHandles();
+        Set <String> allWindows = getDriver().getWindowHandles();
 
         //Ana pencere dışındakine geç
         for(String window: allWindows){
             if(!(window.equals(mainWindow))){
-                driver.switchTo().window(window);
+                getDriver().switchTo().window(window);
 
             }
         }
 
-        String newTitle = driver.getTitle();
+        String newTitle = getDriver().getTitle();
         Assert.assertEquals(newTitle, "New Window");
 
-        driver.close();
-        driver.switchTo().window(mainWindow);
+        getDriver().close();
+        getDriver().switchTo().window(mainWindow);
 
     }
 }

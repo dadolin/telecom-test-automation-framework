@@ -9,7 +9,7 @@ import com.seda.framework.driver.DriverManager;
 
 public class BaseTest {
 
-    protected WebDriver driver;
+
 
 
     @BeforeMethod(alwaysRun = true)
@@ -17,8 +17,8 @@ public class BaseTest {
         String browser = ConfigReader.getProperty("browser");
         String url = ConfigReader.getProperty("url");
         System.out.println("Browser başlatılıyor: " + browser);
-        driver = DriverManager.getDriver(browser);
-        driver.get(url);
+         DriverManager.initDriver(browser);
+        DriverManager.getDriver().get(url);
         System.out.println("Uygulama açıldı: " + url);
 
 
@@ -32,6 +32,7 @@ public class BaseTest {
 
 
      public WebDriver getDriver() {
-       return driver;
+
+        return DriverManager.getDriver();
     }
 }

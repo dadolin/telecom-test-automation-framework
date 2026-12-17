@@ -21,13 +21,13 @@ public class LoginTest extends BaseTest {
     public void verifySuccessfulLogin() throws IOException {
 
 
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
         loginPage.login("standard_user", "secret_sauce");
 
-        String actualUrl = driver.getCurrentUrl();
+        String actualUrl = getDriver().getCurrentUrl();
         Assert.assertTrue(actualUrl.contains("inventory.html"),"Login was not successful!");
 
-        ScreenshotUtil.takeScreenshot(driver, "login-test");
+        ScreenshotUtil.takeScreenshot(getDriver(), "login-test");
 
     }
 
@@ -45,7 +45,7 @@ public class LoginTest extends BaseTest {
 
 
 
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
         loginPage.login(username,password);
         Assert.assertTrue(loginPage.isErrorDisplayed(), "Hata mesajı görünmedi!");
 
@@ -61,10 +61,10 @@ public class LoginTest extends BaseTest {
     @Test (groups = {"regression"})
     public void dropDown(){
 
-        LoginPage loginPage = new LoginPage(driver);
+        LoginPage loginPage = new LoginPage(getDriver());
         loginPage.login("standard_user", "secret_sauce");
 
-        InventoryPage inventoryPage = new InventoryPage(driver);
+        InventoryPage inventoryPage = new InventoryPage(getDriver());
         inventoryPage.selectSortOption("lohi");
 
         Assert.assertEquals(inventoryPage.getSelectedSortOption(), "Price (low to high)", "test failed!");

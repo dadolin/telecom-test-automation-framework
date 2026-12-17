@@ -4,33 +4,44 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
-public class DriverManager {
-    private static WebDriver driver;
-    public static WebDriver getDriver(String browser){
-        if (driver == null){
+public final class DriverManager {
+    private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
-            if("chrome".equalsIgnoreCase(browser)){
-                driver = new ChromeDriver();
-            }
+    private DriverManager() {}
 
-            else if ("firefox".equalsIgnoreCase(browser)) {
-                driver = new FirefoxDriver();
-            }
+    public static void initDriver(String browser){
+        if (driver.get() != null){
+            return;
+        }
 
-            else{
-                throw new IllegalArgumentException(browser+" desteklenmiyor.");
-
-            }
-            driver.manage().window().maximize();
+        WebDriver newDriver;
+        if ("chrome".equalsIgnoreCase(browser)){
+            newDriver = new ChromeDriver();
+        } else if ("firefox".equalsIgnoreCase(browser)) {
+            newDriver = new FirefoxDriver();
+        }
+        else{
+            throw new IllegalArgumentException(browser + " desteklenmiyor.");
 
         }
-        return driver;
+        newDriver.manage().window().maximize();
+        driver.set(newDriver);
     }
 
-    public static void quitDriver(){
-        if (driver != null){
-            driver.quit();
-            driver = null;
+    public static WebDriver getDriver(){
+        WebDriver current = driver.get();
+        if (current == null) {
+            throw new IllegalStateException("Driver başlatılmadı. Önce initDriver() çağrılmalı.");
+        }
+        return current;
+
+    }
+
+    public static void quitDriver() {
+        WebDriver current = driver.get();
+        if (current != null) {
+            current.quit();
+            driver.remove();
         }
     }
 }

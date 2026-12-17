@@ -9,8 +9,8 @@ import org.testng.annotations.Test;
 public class CheckboxTest extends BaseTest {
     @Test
     public void verifyFirstCheckboxIsSelected() {
-        driver.get("https://the-internet.herokuapp.com/checkboxes?utm_source=chatgpt.com");
-        WebElement checkBox = driver.findElement(By.xpath("//input[@type='checkbox'])[1]"));
+        getDriver().get("https://the-internet.herokuapp.com/checkboxes?utm_source=chatgpt.com");
+        WebElement checkBox = getDriver().findElement(By.xpath("//input[@type='checkbox'])[1]"));
 
         if (!checkBox.isSelected()) {
             checkBox.click();
@@ -21,7 +21,7 @@ public class CheckboxTest extends BaseTest {
 
     @Test
     public void radioButton(){
-        WebElement radioButton = driver.findElement(By.cssSelector("input[@value='bank-transfer']"));
+        WebElement radioButton = getDriver().findElement(By.cssSelector("input[@value='bank-transfer']"));
         if(!radioButton.isSelected()){
             radioButton.click();
         }

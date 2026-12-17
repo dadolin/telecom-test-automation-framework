@@ -10,9 +10,9 @@ public class MouseKeyboardActions extends BaseTest {
 
     @Test
     public void hoversDemo(){
-        driver.get("https://the-internet.herokuapp.com/hovers");
+        getDriver().get("https://the-internet.herokuapp.com/hovers");
 
-        HoversPage hoversPage = new HoversPage(driver);
+        HoversPage hoversPage = new HoversPage(getDriver());
         String kullaniciAdi = hoversPage.getFirstUserName();
 
         Assert.assertEquals(kullaniciAdi,"name: user1");
@@ -21,8 +21,8 @@ public class MouseKeyboardActions extends BaseTest {
 
     @Test
     public void hovers(){
-        driver.get("https://the-internet.herokuapp.com/hovers");
-        HoversPage hoversPage = new HoversPage(driver);
+        getDriver().get("https://the-internet.herokuapp.com/hovers");
+        HoversPage hoversPage = new HoversPage(getDriver());
         String user = hoversPage.getUserName(1);;
     }
 

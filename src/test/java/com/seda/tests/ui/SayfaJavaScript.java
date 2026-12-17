@@ -10,8 +10,8 @@ import org.testng.annotations.Test;
 public class SayfaJavaScript extends BaseTest {
     @Test
     public void scrollToBottomAndTop(){
-        driver.get("https://the-internet.herokuapp.com/large");
-        JavascriptExecutor js = (JavascriptExecutor) driver;
+        getDriver().get("https://the-internet.herokuapp.com/large");
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
 
         // sayfayı aşağı kaydırma
         js.executeScript("window.scrollTo(0, document.body.scrollHeight)");
@@ -20,10 +20,10 @@ public class SayfaJavaScript extends BaseTest {
 
     @Test
     public void scrollToTableAndBackToHeading(){
-        driver.get("https://the-internet.herokuapp.com/large");
-        JavascriptExecutor js = (JavascriptExecutor) driver;
+        getDriver().get("https://the-internet.herokuapp.com/large");
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
 
-        WebElement table = driver.findElement(By.id("large-table"));
+        WebElement table = getDriver().findElement(By.id("large-table"));
         //tabloya kadar aşağı in
         js.executeScript("arguments[0].scrollIntoView(true)",table);
 
@@ -31,7 +31,7 @@ public class SayfaJavaScript extends BaseTest {
         Assert.assertTrue(table.isDisplayed());
 
         //başlığa geri donme
-        WebElement heading = driver.findElement(By.tagName("h3"));
+        WebElement heading = getDriver().findElement(By.tagName("h3"));
         js.executeScript("arguments[0].scrollIntoView(true)",heading);
 
         Assert.assertTrue(heading.isDisplayed());
@@ -39,11 +39,11 @@ public class SayfaJavaScript extends BaseTest {
 
     @Test
     public void changeInput(){
-        driver.get("https://the-internet.herokuapp.com/login)");
-        JavascriptExecutor js = (JavascriptExecutor) driver;
+        getDriver().get("https://the-internet.herokuapp.com/login)");
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
 
-        WebElement username = driver.findElement(By.id("username"));
-        WebElement password = driver.findElement(By.id("password"));
+        WebElement username = getDriver().findElement(By.id("username"));
+        WebElement password = getDriver().findElement(By.id("password"));
 
         js.executeScript("arguments[0].value='tomsmith'", username);
         js.executeScript("arguments[0].value='SuperSecretPassword!'", password);
