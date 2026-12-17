@@ -9,11 +9,11 @@ public class DriverManager {
     public static WebDriver getDriver(String browser){
         if (driver == null){
 
-            if(browser.equalsIgnoreCase("chrome")){
+            if("chrome".equalsIgnoreCase(browser)){
                 driver = new ChromeDriver();
             }
 
-            else if (browser.equalsIgnoreCase("firefox")) {
+            else if ("firefox".equalsIgnoreCase(browser)) {
                 driver = new FirefoxDriver();
             }
 

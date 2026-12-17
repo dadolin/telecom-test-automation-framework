@@ -47,12 +47,15 @@ public class LoginTest extends BaseTest {
 
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(username,password);
+        Assert.assertTrue(loginPage.isErrorDisplayed(), "Hata mesajı görünmedi!");
 
         String actualMessage = loginPage.getErrorMessage();
 
         String expectedMessage = "Epic sadface: Username and password do not match any user in this service";
 
         Assert.assertEquals(actualMessage,expectedMessage, "Hata Mesajı beklenenle eşleşmiyor");
+
+
 
     }
     @Test (groups = {"regression"})

@@ -6,10 +6,10 @@ import org.openqa.selenium.WebDriver;
 public class LoginPage extends BasePage{
 
     //locators
-    private By usernameInput = By.id("user-name");
-    private By passwordInput = By.id("password");
-    private By loginButton = By.id("login-button");
-    private By errorMessage = By.cssSelector("[data-test='error']");
+    private final By usernameInput = By.id("user-name");
+    private final By passwordInput = By.id("password");
+    private final By loginButton = By.id("login-button");
+    private final By errorMessage = By.cssSelector("[data-test='error']");
 
     //contructor
     public LoginPage(WebDriver driver) {
@@ -33,6 +33,15 @@ public class LoginPage extends BasePage{
         enterUsername(username);
         enterPassword(password);
         clickLoginButton();
+    }
+
+
+
+
+    public boolean isErrorDisplayed(){
+
+        return isElementPresent(errorMessage);
+
     }
 
     public String getErrorMessage() {

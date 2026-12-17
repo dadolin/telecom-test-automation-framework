@@ -1,5 +1,6 @@
 package com.seda.framework.pages;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -47,6 +48,15 @@ public class BasePage {
         return waitForVisibility(locator).isDisplayed();
     }
 
+    public boolean isElementPresent(By locator){
 
-}
+            try {
+                return isDisplayed(locator);
+            } catch (TimeoutException e) {
+                return false ;           // süre doldu, eleman yok
+            }
+        }
+    }
+
+
 
