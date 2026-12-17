@@ -55,7 +55,7 @@ public class LoginTest extends BaseTest {
         Assert.assertEquals(actualMessage,expectedMessage, "Hata Mesajı beklenenle eşleşmiyor");
 
     }
-    @Test
+    @Test (groups = {"regression"})
     public void dropDown(){
 
         LoginPage loginPage = new LoginPage(driver);
