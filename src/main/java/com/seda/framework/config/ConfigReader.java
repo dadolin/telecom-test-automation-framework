@@ -1,12 +1,15 @@
 package com.seda.framework.config;
 
 
-
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
 public class ConfigReader {
+
+    private static final Logger log = LogManager.getLogger(ConfigReader.class);
 
     //key-value şeklindeki ayarları saklamak ve okumak için sunduğu sınıftır.
     private static Properties properties;
@@ -39,7 +42,7 @@ public class ConfigReader {
         String value = getProperty(key);
 
         if (value == null || value.isBlank()) {
-            System.out.println(key + " bulunamadı, varsayılan kullanılıyor: " + defaultValue);
+            log.warn("{} bulunamadı, varsayılan kullanılıyor: {}", key, defaultValue);
             return defaultValue;
         }
 
@@ -47,7 +50,7 @@ public class ConfigReader {
                 return Integer.parseInt(value.trim());
             }
             catch (NumberFormatException e) {
-                System.out.println(key + " geçersiz (" + value + "), varsayılan kullanılıyor: " + defaultValue);
+                log.warn("{} geçersiz {} varsayılan kullanılıyor: {}", key,value, defaultValue);
                 return defaultValue;
             }
 

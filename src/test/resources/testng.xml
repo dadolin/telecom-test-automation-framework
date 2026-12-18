@@ -4,7 +4,7 @@
 
 <suite name="Automation Suite" parallel="methods" thread-count="3">
 
-    <test name="Smoke Tests">
+    <test name="SauceDemo UI">
         <groups>
             <run>
                 <include name="regression"/>

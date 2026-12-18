@@ -2,7 +2,8 @@ package com.seda.framework.listeners;
 
 import com.seda.framework.base.BaseTest;
 import com.seda.framework.utils.ScreenshotUtil;
-
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -11,8 +12,24 @@ import java.io.IOException;
 
 public class TestListener implements ITestListener {
 
+    private  static final Logger log = LogManager.getLogger(TestListener.class);
+
+    @Override
+    public void onTestStart(ITestResult result){
+        log.info("BAŞLADI: {}", result.getName());
+    }
+
+    @Override
+    public void onTestSuccess(ITestResult result) {
+        log.info("GEÇTİ: {}", result.getName());
+    }
+
     @Override
     public void onTestFailure(ITestResult result) {
+
+        //Hatanın kendisi (assert mesajı veya exception) loga yazılır
+        log.error("KALDI: {}", result.getName(), result.getThrowable());
+
         // Testin çalıştığı sınıfın nesnesini al
         Object testInstance = result.getInstance();
 
@@ -21,21 +38,17 @@ public class TestListener implements ITestListener {
             BaseTest baseTest = (BaseTest) testInstance;
 
             //testtin kullandığı driver
-            WebDriver driver = baseTest.getDriver();
-            if(driver !=null){
-                // Test metodunun adını dosya adına ekle
-                String fileName = result.getName() + "_" + System.currentTimeMillis();
+            WebDriver driver ;
 
                 try{
-                    ScreenshotUtil.takeScreenshot(driver,fileName);
-                    System.out.println("Test başarısız! Screenshot alındı: " + fileName);
-
+                    driver = baseTest.getDriver();
                 }
-                catch (IOException e) {
-                    e.printStackTrace();
+                catch (IllegalStateException e) {
+                    log.warn("Driver yok, screenshot alınamadı: {}", result.getName());
+                    return;
 
                 }
             }
         }
     }
-}
+

@@ -16,6 +16,7 @@
         <selenium.version>4.54.0</selenium.version>
         <testng.version>7.11.0</testng.version>
         <surefire.version>3.5.4</surefire.version>
+        <log4j.version>2.26.0</log4j.version>
     </properties>
 
     <dependencies>
@@ -29,6 +30,19 @@
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+        <!-- SLF4J -> Log4j2 köprüsü: TestNG'nin SLF4J loglarını Log4j2'ye yönlendirir, NOP uyarısını çözer -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <version>${log4j.version}</version>
         </dependency>
     </dependencies>
 
