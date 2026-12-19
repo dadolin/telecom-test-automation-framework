@@ -8,18 +8,18 @@ UI, API, veritabanı ve performans testlerini tek bir yapı altında toplamayı 
 
 ## Kullanılan Teknolojiler
 
-| Alan | Teknoloji |
-|------|-----------|
-| Dil / Build | Java 17, Maven |
-| UI Otomasyon | Selenium 4 (Page Object Model) |
+| Alan | Teknoloji                                |
+|------|------------------------------------------|
+| Dil / Build | Java 17, Maven                           |
+| UI Otomasyon | Selenium 4 (Page Object Model)           |
 | Test Çatısı | TestNG (DataProvider, gruplar, Listener) |
-| BDD | Cucumber *(planlandı)* |
-| API Testleri | REST Assured *(planlandı)* |
-| Veritabanı Testleri | Oracle XE + JDBC *(planlandı)* |
-| Raporlama | Allure *(planlandı)* |
-| Loglama | Log4j2 *(planlandı)* |
-| Performans | JMeter *(planlandı)* |
-| CI/CD | GitHub Actions *(planlandı)* |
+| BDD | Cucumber *(planlandı)*                   |
+| API Testleri | REST Assured *(planlandı)*               |
+| Veritabanı Testleri | Oracle XE + JDBC *(planlandı)*           |
+| Raporlama | Allure Report 3 (hata anında screenshot)            |
+| Loglama | Log4j2 *(planlandı)*                     |
+| Performans | JMeter *(planlandı)*                     |
+| CI/CD | GitHub Actions *(planlandı)*             |
 
 ## Test Edilen Sistemler
 
