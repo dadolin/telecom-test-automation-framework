@@ -17,7 +17,7 @@ UI, API, veritabanı ve performans testlerini tek bir yapı altında toplamayı 
 | API Testleri | REST Assured *(planlandı)* |
 | Veritabanı Testleri | Oracle XE + JDBC *(planlandı)* |
 | Raporlama | Allure *(planlandı)* |
-| Loglama | Log4j2 *(planlandı)* |
+| Loglama | Log4j2 (konsol + dosya)* |
 | Performans | JMeter *(planlandı)* |
 | CI/CD | GitHub Actions *(planlandı)* |
 
