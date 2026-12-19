@@ -48,6 +48,13 @@ public class TestListener implements ITestListener {
                     return;
 
                 }
+                try {
+                    String fileName=result.getName() + "_" +System.currentTimeMillis();
+                    ScreenshotUtil.takeScreenshot(driver, fileName);
+                    log.info("Screenshot kaydedildi: {}", fileName);
+                } catch (IOException e) {
+                    log.warn("Screenshot kaydedilemedi: {}", result.getName(), e);
+                }
             }
         }
     }
