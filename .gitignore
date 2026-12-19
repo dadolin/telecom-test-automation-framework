@@ -11,6 +11,8 @@ allure-results/
 allure-report/
 test-output/
 logs/
+# Allure Maven eklentisinin indirdiği Node/Allure önbelleği
+.allure/
 
 # İşletim sistemi
 .DS_Store

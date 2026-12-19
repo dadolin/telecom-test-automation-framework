@@ -9,12 +9,10 @@ import org.testng.annotations.Test;
 import com.seda.framework.pages.LoginPage;
 import com.seda.framework.utils.ScreenshotUtil;
 
-import org.testng.annotations.Listeners;
-import com.seda.framework.listeners.TestListener;
 
 import java.io.IOException;
 
-@Listeners(TestListener.class)
+
 public class LoginTest extends BaseTest {
 
     @Test(groups = {"smoke"})

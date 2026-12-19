@@ -16,5 +16,9 @@
         </classes>
 
     </test>
-
+    <listeners>
+        <listener class-name="com.seda.framework.listeners.TestListener"></listener>
+    </listeners>
 </suite>
+
+
