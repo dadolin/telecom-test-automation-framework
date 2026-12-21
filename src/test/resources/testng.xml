@@ -14,8 +14,14 @@
         <classes>
             <class name="com.seda.tests.ui.LoginTest"/>
         </classes>
-
     </test>
+    <!-- Cucumber senaryoları: grup filtresi YOK, çünkü runner "cucumber" grubunda -->
+    <test name="SauceDemo BDD">
+        <classes>
+            <class name="com.seda.runners.CucumberRunner"/>
+        </classes>
+    </test>
+
     <listeners>
         <listener class-name="com.seda.framework.listeners.TestListener"></listener>
     </listeners>
