@@ -24,8 +24,9 @@ public final class DriverManager {
             throw new IllegalArgumentException(browser + " desteklenmiyor.");
 
         }
-        newDriver.manage().window().maximize();
         driver.set(newDriver);
+        newDriver.manage().window().maximize();
+
     }
 
     public static WebDriver getDriver(){
