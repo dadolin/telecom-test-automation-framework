@@ -20,7 +20,7 @@
         <allure.version>3.2.0</allure.version>
         <aspectj.version>1.9.25</aspectj.version>
         <allure.maven.version>3.2.1</allure.maven.version>
-        <cucumber.version>8.1.0</cucumber.version>
+        <cucumber.version>7.34.9</cucumber.version>
     </properties>
 
     <!-- BOM: modüllerinin sürümlerini tek yerden hizalar -->
