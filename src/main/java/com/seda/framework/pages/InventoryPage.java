@@ -5,11 +5,14 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
+import java.util.ArrayList;
+import java.util.List;
 
 public class InventoryPage extends BasePage {
 
     private By sortDropdown = By.className("product_sort_container");
     private final By productsTitle = By.cssSelector("[data-test='title']");
+    private static final String PRICE_BY_NAME = "//div[@class='inventory_item'][.//div[text()='%s']]//div[@class='inventory_item_price']";
 
     public InventoryPage(WebDriver driver) {
         super(driver);
@@ -39,4 +42,21 @@ public class InventoryPage extends BasePage {
     public boolean isPageDisplayed(){
       return  isElementPresent(productsTitle);
     }
+
+    public List<String> getSortOptions(){
+        Select select = new Select(waitForVisibility(sortDropdown));
+        List<String> texts = new ArrayList<>();
+
+        for (WebElement option: select.getOptions()){
+            texts.add(option.getText());
+        }
+
+        return texts;
+    }
+
+    public String getProductPrice(String productName){
+        By price = By.xpath(String.format(PRICE_BY_NAME,productName));
+        return getText(price);
+    }
+
 }
