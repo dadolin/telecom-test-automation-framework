@@ -89,6 +89,13 @@
             <artifactId>cucumber-testng</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Allure'un Cucumber adaptörü: senaryo, adım ve tag'leri rapora yazar. Sürüm allure-bom'dan -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-cucumber7-jvm</artifactId>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <build>
