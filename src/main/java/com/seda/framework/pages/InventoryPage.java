@@ -13,6 +13,8 @@ public class InventoryPage extends BasePage {
     private By sortDropdown = By.className("product_sort_container");
     private final By productsTitle = By.cssSelector("[data-test='title']");
     private static final String PRICE_BY_NAME = "//div[@class='inventory_item'][.//div[text()='%s']]//div[@class='inventory_item_price']";
+    private static final String ADD_BUTTON_BY_NAME = "//div[@class='inventory_item'][.//div[text()='%s']]//button";
+    private final By cartLink = By.className("shopping_cart_link");
 
     public InventoryPage(WebDriver driver) {
         super(driver);
@@ -57,6 +59,14 @@ public class InventoryPage extends BasePage {
     public String getProductPrice(String productName){
         By price = By.xpath(String.format(PRICE_BY_NAME,productName));
         return getText(price);
+    }
+
+    public void addToChart(String productName){
+        click(By.xpath(String.format(ADD_BUTTON_BY_NAME, productName)));
+    }
+
+    public void openCart(){
+        click(cartLink);
     }
 
 }

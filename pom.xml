@@ -89,6 +89,12 @@
             <artifactId>cucumber-testng</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Step sınıflarının constructor'ına ortak nesneyi veren DI kütüphanesi. Sürüm cucumber-bom'dan -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <scope>test</scope>
+        </dependency>
         <!-- Allure'un Cucumber adaptörü: senaryo, adım ve tag'leri rapora yazar. Sürüm allure-bom'dan -->
         <dependency>
             <groupId>io.qameta.allure</groupId>

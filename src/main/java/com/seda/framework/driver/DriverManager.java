@@ -25,7 +25,7 @@ public final class DriverManager {
 
         }
         driver.set(newDriver);
-        newDriver.manage().window().maximize();
+        //newDriver.manage().window().maximize();
 
     }
 
