@@ -21,6 +21,12 @@
             <class name="com.seda.runners.CucumberRunner"/>
         </classes>
     </test>
+    <!-- API testleri: tarayıcı açılmaz, Restful-Booker localhost:3001'de çalışıyor olmalı -->
+    <test name="Restful-Booker API">
+        <classes>
+            <class name="com.seda.tests.api.BookingApiTest"/>
+        </classes>
+    </test>
 
     <listeners>
         <listener class-name="com.seda.framework.listeners.TestListener"></listener>
