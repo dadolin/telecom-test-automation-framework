@@ -7,7 +7,8 @@ import static io.restassured.RestAssured.given;         // isteği başlatan met
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.notNullValue;
-
+import com.seda.api.models.Booking;
+import com.seda.api.models.BookingDates;
 public class BookingApiTest {
 
 
@@ -57,37 +58,32 @@ public class BookingApiTest {
     // TEST 4: Yeni rezervasyon oluşturuluyor ve kaydediliyor mu?
     @Test(groups = {"api", "smoke"})
     public void createBookingSavesNewBooking() {
-        String requestBody = """
-                {
-                  "firstname": "Ayse",
-                  "lastname": "Test",
-                  "totalprice": 250,
-                  "depositpaid": true,
-                  "bookingdates": {
-                    "checkin": "2027-01-10",
-                    "checkout": "2027-01-15"
-                  },
-                  "additionalneeds": "Kahvalti"
-                }
-                """;
+        BookingDates dates = new BookingDates();
+        dates.setCheckin("2027-01-10");
+        dates.setCheckout("2027-01-15");
 
-        // 1) Oluştur ve numarasını sakla
-        int bookingId =
-                given()
-                        .baseUri(BASE_URI)
-                        .contentType(ContentType.JSON)
-                        .body(requestBody)
-                        .when()
-                        .post("/booking")
-                        .then()
-                        .statusCode(200)
-                        .body("booking.firstname", equalTo("Ayse"))
-                        .body("booking.lastname", equalTo("Test"))
-                        .body("booking.totalprice", equalTo(250))
-                        .body("booking.bookingdates.checkin", equalTo("2027-01-10"))
-                        .extract().path("bookingid");
+        Booking booking = new Booking();
+        booking.setFirstname("Ayse");
+        booking.setLastname("Test");
+        booking.setTotalprice(250);
+        booking.setDepositpaid(true);
+        booking.setBookingdates(dates);
+        booking.setAdditionalneeds("Kahvalti");
 
-        // 2) Tekrar sor: gerçekten kaydedilmiş mi?
+        int bookingId = given()
+                .baseUri(BASE_URI)
+                .contentType(ContentType.JSON)
+                .body(booking)
+                .when()
+                .post("/booking")
+                .then()
+                .statusCode(200)
+                .body("booking.firstname", equalTo("Ayse"))
+                .body("booking.lastname", equalTo("Test"))
+                .body("booking.totalprice", equalTo(250))
+                .body("booking.bookingdates.checkin", equalTo("2027-01-10"))
+                .extract().path("bookingid");
+
         given()
                 .baseUri(BASE_URI)
                 .when()
