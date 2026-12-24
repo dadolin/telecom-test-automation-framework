@@ -9,6 +9,8 @@ import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.notNullValue;
 import com.seda.api.models.Booking;
 import com.seda.api.models.BookingDates;
+import static org.testng.Assert.assertEquals;
+
 public class BookingApiTest {
 
 
@@ -58,17 +60,7 @@ public class BookingApiTest {
     // TEST 4: Yeni rezervasyon oluşturuluyor ve kaydediliyor mu?
     @Test(groups = {"api", "smoke"})
     public void createBookingSavesNewBooking() {
-        BookingDates dates = new BookingDates();
-        dates.setCheckin("2027-01-10");
-        dates.setCheckout("2027-01-15");
-
-        Booking booking = new Booking();
-        booking.setFirstname("Ayse");
-        booking.setLastname("Test");
-        booking.setTotalprice(250);
-        booking.setDepositpaid(true);
-        booking.setBookingdates(dates);
-        booking.setAdditionalneeds("Kahvalti");
+        Booking booking = buildBooking();
 
         int bookingId = given()
                 .baseUri(BASE_URI)
@@ -84,16 +76,18 @@ public class BookingApiTest {
                 .body("booking.bookingdates.checkin", equalTo("2027-01-10"))
                 .extract().path("bookingid");
 
-        given()
+        Booking savedBooking = given()
                 .baseUri(BASE_URI)
                 .when()
                 .get("/booking/" + bookingId)
                 .then()
                 .statusCode(200)
-                .body("firstname", equalTo("Ayse"))
-                .body("lastname", equalTo("Test"))
-                .body("totalprice", equalTo(250))
-                .body("bookingdates.checkin", equalTo("2027-01-10"));
+                .extract().as(Booking.class);
+
+        assertEquals(savedBooking.getFirstname(), booking.getFirstname());
+        assertEquals(savedBooking.getLastname(), booking.getLastname());
+        assertEquals(savedBooking.getTotalprice(), booking.getTotalprice());
+        assertEquals(savedBooking.getBookingdates().getCheckin(), booking.getBookingdates().getCheckin());
     }
 
 
@@ -105,27 +99,16 @@ public class BookingApiTest {
         String token = createToken();
         int bookingId = createBooking();
 
-        // PUT kaydın tamamını değiştirir, bu yüzden bütün alanları gönderiyoruz
-        String updatedBody = """
-                {
-                  "firstname": "Ayse",
-                  "lastname": "Test",
-                  "totalprice": 400,
-                  "depositpaid": true,
-                  "bookingdates": {
-                    "checkin": "2027-01-10",
-                    "checkout": "2027-01-20"
-                  },
-                  "additionalneeds": "Kahvalti"
-                }
-                """;
+        Booking updateBooking = buildBooking();
+        updateBooking.setTotalprice(400);
+        updateBooking.getBookingdates().setCheckout("2027-01-20");
 
         // 1) Güncelle
         given()
                 .baseUri(BASE_URI)
                 .contentType(ContentType.JSON)
                 .cookie("token", token)                      // giriş kartımı göster
-                .body(updatedBody)
+                .body(updateBooking)
                 .when()
                 .put("/booking/" + bookingId)                // PUT = var olan kaydı güncelle
                 .then()
@@ -204,28 +187,31 @@ public class BookingApiTest {
 
     // Yeni rezervasyon oluşturur ve numarasını geri verir
     private int createBooking() {
-        String requestBody = """
-                {
-                  "firstname": "Ayse",
-                  "lastname": "Test",
-                  "totalprice": 250,
-                  "depositpaid": true,
-                  "bookingdates": {
-                    "checkin": "2027-01-10",
-                    "checkout": "2027-01-15"
-                  },
-                  "additionalneeds": "Kahvalti"
-                }
-                """;
 
         return given()
                 .baseUri(BASE_URI)
                 .contentType(ContentType.JSON)
-                .body(requestBody)
+                .body(buildBooking())
                 .when()
                 .post("/booking")
                 .then()
                 .statusCode(200)
                 .extract().path("bookingid");
+    }
+
+    private Booking buildBooking(){
+        BookingDates dates = new BookingDates();
+        dates.setCheckin("2027-01-10");
+        dates.setCheckout("2027-01-15");
+
+        Booking booking = new Booking();
+        booking.setFirstname("Ayse");
+        booking.setLastname("Test");
+        booking.setTotalprice(250);
+        booking.setDepositpaid(true);
+        booking.setBookingdates(dates);
+        booking.setAdditionalneeds("Kahvalti");
+
+        return booking;
     }
 }
