@@ -1,6 +1,7 @@
 package com.seda.tests.api;
 
 import io.restassured.http.ContentType;
+import io.restassured.internal.RequestSpecificationImpl;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;         // isteği başlatan metot
@@ -10,11 +11,17 @@ import static org.hamcrest.Matchers.notNullValue;
 import com.seda.api.models.Booking;
 import com.seda.api.models.BookingDates;
 import static org.testng.Assert.assertEquals;
+import com.seda.framework.config.ConfigReader;
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.specification.RequestSpecification;
 
 public class BookingApiTest {
 
 
-    private static final String BASE_URI = "http://localhost:3001";
+    private static final RequestSpecification REQUEST_SPEC = new RequestSpecBuilder()
+            .setBaseUri(ConfigReader.getProperty("api.url"))
+            .setContentType(ContentType.JSON)
+            .build();
 
 
 
@@ -22,7 +29,7 @@ public class BookingApiTest {
     @Test(groups = {"api", "smoke"})
     public void getBookingsReturnsList() {
         given()
-                .baseUri(BASE_URI)
+                .spec(REQUEST_SPEC)
                 .when()
                 .get("/booking")
                 .then()
@@ -35,7 +42,7 @@ public class BookingApiTest {
     @Test(groups = {"api", "smoke"})
     public void getBookingByIdReturnsDetails() {
         given()
-                .baseUri(BASE_URI)
+                .spec(REQUEST_SPEC)
                 .when()
                 .get("/booking/1")
                 .then()
@@ -50,7 +57,7 @@ public class BookingApiTest {
     @Test(groups = {"api", "smoke"})
     public void getBookingWithUnknownIdReturns404() {
         given()
-                .baseUri(BASE_URI)
+                .spec(REQUEST_SPEC)
                 .when()
                 .get("/booking/99999")
                 .then()
@@ -63,8 +70,7 @@ public class BookingApiTest {
         Booking booking = buildBooking();
 
         int bookingId = given()
-                .baseUri(BASE_URI)
-                .contentType(ContentType.JSON)
+                .spec(REQUEST_SPEC)
                 .body(booking)
                 .when()
                 .post("/booking")
@@ -77,7 +83,7 @@ public class BookingApiTest {
                 .extract().path("bookingid");
 
         Booking savedBooking = given()
-                .baseUri(BASE_URI)
+                .spec(REQUEST_SPEC)
                 .when()
                 .get("/booking/" + bookingId)
                 .then()
@@ -105,8 +111,7 @@ public class BookingApiTest {
 
         // 1) Güncelle
         given()
-                .baseUri(BASE_URI)
-                .contentType(ContentType.JSON)
+                .spec(REQUEST_SPEC)
                 .cookie("token", token)                      // giriş kartımı göster
                 .body(updateBooking)
                 .when()
@@ -116,7 +121,7 @@ public class BookingApiTest {
 
         // 2) Tekrar sor: değişiklik kaydedilmiş mi?
         given()
-                .baseUri(BASE_URI)
+                .spec(REQUEST_SPEC)
                 .when()
                 .get("/booking/" + bookingId)
                 .then()
@@ -131,7 +136,7 @@ public class BookingApiTest {
         int bookingId = createBooking();
 
         given()
-                .baseUri(BASE_URI)
+                .spec(REQUEST_SPEC)
                 .when()
                 .put("/booking/" + bookingId)
                 .then()
@@ -146,7 +151,7 @@ public class BookingApiTest {
 
 
         given()
-                .baseUri(BASE_URI)
+                .spec(REQUEST_SPEC)
                 .cookie("token", token)
                 .when()
                 .delete("/booking/" + bookingId)
@@ -155,7 +160,7 @@ public class BookingApiTest {
 
 
         given()
-                .baseUri(BASE_URI)
+                .spec(REQUEST_SPEC)
                 .when()
                 .get("/booking/" + bookingId)
                 .then()
@@ -174,8 +179,7 @@ public class BookingApiTest {
                 """;
 
         return given()
-                .baseUri(BASE_URI)
-                .contentType(ContentType.JSON)
+                .spec(REQUEST_SPEC)
                 .body(loginBody)
                 .when()
                 .post("/auth")
@@ -189,8 +193,7 @@ public class BookingApiTest {
     private int createBooking() {
 
         return given()
-                .baseUri(BASE_URI)
-                .contentType(ContentType.JSON)
+                .spec(REQUEST_SPEC)
                 .body(buildBooking())
                 .when()
                 .post("/booking")
