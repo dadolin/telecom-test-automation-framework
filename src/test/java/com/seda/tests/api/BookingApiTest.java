@@ -8,12 +8,17 @@ import static io.restassured.RestAssured.given;         // isteği başlatan met
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.notNullValue;
+
 import com.seda.api.models.Booking;
 import com.seda.api.models.BookingDates;
+
 import static org.testng.Assert.assertEquals;
+
 import com.seda.framework.config.ConfigReader;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;
+
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 public class BookingApiTest {
 
@@ -22,7 +27,6 @@ public class BookingApiTest {
             .setBaseUri(ConfigReader.getProperty("api.url"))
             .setContentType(ContentType.JSON)
             .build();
-
 
 
     // TEST 1: Rezervasyon listesi geliyor mu?
@@ -97,7 +101,6 @@ public class BookingApiTest {
     }
 
 
-
     // TEST 5: Token ile rezervasyon güncelleniyor mu?
     @Test(groups = {"api", "smoke"})
     public void updateBookingWithTokenChangesBooking() {
@@ -167,7 +170,19 @@ public class BookingApiTest {
                 .statusCode(404);
     }
 
+    //TEST 8: Cevabın yapısı şemaya uyuyor mu?
+    @Test(groups = {"api", "smoke"})
+    public void getBookingMatchesJsonSchema() {
+        int bookingId = createBooking();
 
+        given()
+                .spec(REQUEST_SPEC)
+                .when()
+                .get("/booking/" + bookingId)
+                .then()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath("schemas/booking-schema.json"));
+    }
 
     // Giriş yapar ve token'ı geri verir
     private String createToken() {
@@ -202,7 +217,7 @@ public class BookingApiTest {
                 .extract().path("bookingid");
     }
 
-    private Booking buildBooking(){
+    private Booking buildBooking() {
         BookingDates dates = new BookingDates();
         dates.setCheckin("2027-01-10");
         dates.setCheckout("2027-01-15");
