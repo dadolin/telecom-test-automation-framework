@@ -1,7 +1,6 @@
 package com.seda.tests.api;
 
 import io.restassured.http.ContentType;
-import io.restassured.internal.RequestSpecificationImpl;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;         // isteği başlatan metot
