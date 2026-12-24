@@ -13,13 +13,13 @@ import org.openqa.selenium.TakesScreenshot;
 public class Hooks {
     private static final Logger log = LogManager.getLogger(Hooks.class);
 
-    @Before
+    @Before("not @api")
     public void setUp(Scenario scenario){
         log.info("Senaryo başlıyor: {}", scenario.getName());
         DriverManager.initDriver(ConfigReader.getProperty("browser"));
     }
 
-    @After
+    @After("not @api")
     public void tearDown(Scenario scenario){
         try {
             if(scenario.isFailed()){
