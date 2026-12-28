@@ -28,6 +28,19 @@
         </classes>
     </test>
 
+    <!-- Fatura veritabanı testleri: H2 bellekte açılır, ayrıca bir şey çalıştırmak gerekmez -->
+    <test name="Billing DB">
+        <groups>
+            <run>
+                <!-- Bilinen hatayı yakalayan test ana koşuya girmez, ayrı çalıştırılır -->
+                <exclude name="known-bug"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.seda.tests.db.InvoiceDbTest"/>
+        </classes>
+    </test>
+
     <listeners>
         <listener class-name="com.seda.framework.listeners.TestListener"></listener>
     </listeners>

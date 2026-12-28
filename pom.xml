@@ -23,6 +23,7 @@
         <cucumber.version>7.34.9</cucumber.version>
         <rest-assured.version>7.0.1</rest-assured.version>
         <jackson.version>3.3.1</jackson.version>
+        <h2.version>2.6.260</h2.version>
     </properties>
 
     <!-- BOM: modüllerinin sürümlerini tek yerden hizalar -->
@@ -129,6 +130,12 @@
             <groupId>io.rest-assured</groupId>
             <artifactId>json-schema-validator</artifactId>
             <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>${h2.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
