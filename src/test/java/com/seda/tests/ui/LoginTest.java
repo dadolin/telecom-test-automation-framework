@@ -23,7 +23,7 @@ public class LoginTest extends BaseTest {
         loginPage.login("standard_user", "secret_sauce");
 
         String actualUrl = getDriver().getCurrentUrl();
-        Assert.assertTrue(actualUrl.contains("inventory.html"),"Login was not successful!");
+        Assert.assertTrue(actualUrl.contains("invent.html"),"Login was not successful!");
 
         ScreenshotUtil.takeScreenshot(getDriver(), "login-test");
 
