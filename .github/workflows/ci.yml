@@ -8,6 +8,12 @@ jobs:
   test:                               # iş paketinin adı
     runs-on: ubuntu-latest            # boş bir Linux bilgisayar
 
+    services:                         # adımlardan önce açılan uygulamalar
+      restful-booker:
+        image: mwinteringham/restfulbooker:latest
+        ports:
+          - 3001:3001                 # localhost:3001 -> uygulama
+
     steps:
       - name: Kodu indir              # runner boş, önce repo gelir
         uses: actions/checkout@v7
@@ -18,5 +24,8 @@ jobs:
           distribution: temurin
           java-version: '25'
 
-      - name: Projeyi derle           # test koşmaz, sadece derler
-        run: ./mvnw -B test-compile
+      - name: API hazır olana kadar bekle
+        run: curl --retry 15 --retry-delay 2 --retry-all-errors --fail http://localhost:3001/ping
+
+      - name: Smoke testleri koş      # derler ve smoke grubunu çalıştırır
+        run: ./mvnw -B clean test -Dgroups=smoke
