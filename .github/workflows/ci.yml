@@ -29,3 +29,15 @@ jobs:
 
       - name: Smoke testleri koş      # derler ve smoke grubunu çalıştırır
         run: ./mvnw -B clean test -Dgroups=smoke
+
+      - name: Raporları sakla
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-raporlari
+          retention-days: 7
+          path: |
+            target/surefire-reports/
+            target/allure-results/
+            screenshots/
+            logs/
