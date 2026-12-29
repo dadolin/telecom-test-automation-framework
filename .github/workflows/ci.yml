@@ -1,0 +1,22 @@
+name: CI                              # Actions sekmesindeki ad
+
+on:                                   # ne zaman çalışsın
+  push:
+    branches: [ main ]                # main dalına push gelince
+
+jobs:
+  test:                               # iş paketinin adı
+    runs-on: ubuntu-latest            # boş bir Linux bilgisayar
+
+    steps:
+      - name: Kodu indir              # runner boş, önce repo gelir
+        uses: actions/checkout@v7
+
+      - name: Java 25 kur             # pom.xml'deki sürümle aynı
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Projeyi derle           # test koşmaz, sadece derler
+        run: ./mvnw -B test-compile
