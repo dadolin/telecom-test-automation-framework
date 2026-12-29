@@ -3,6 +3,7 @@ name: CI                              # Actions sekmesindeki ad
 on:                                   # ne zaman çalışsın
   push:
     branches: [ main ]                # main dalına push gelince
+  pull_request:
 
 jobs:
   test:                               # iş paketinin adı
