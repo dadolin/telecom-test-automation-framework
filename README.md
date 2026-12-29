@@ -1,5 +1,7 @@
 # Telecom Test Automation Framework
 
+[![CI](https://github.com/dadolin/telecom-test-automation-framework/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dadolin/telecom-test-automation-framework/actions/workflows/ci.yml)
+
 Telekom faturalama senaryolarını örnek alan, Java tabanlı uçtan uca bir test otomasyon framework'ü.
 UI, API, veritabanı ve performans testlerini tek bir yapı altında toplamayı hedefler.
 
