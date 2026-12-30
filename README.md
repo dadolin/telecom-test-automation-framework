@@ -132,6 +132,8 @@ Raporlar, loglar ve ekran görüntüleri 7 gün boyunca artifact olarak saklanı
 
 - [Test planı](docs/test-plan.md) (ISO/IEC/IEEE 29119-3 yapısında)
 - [Gereksinim İzlenebilirlik Matrisi (RTM)](docs/rtm.xlsx)
+- [Hata raporu: BUG-001](docs/bug-report-BUG-001.md)
+- [Test özet raporu](docs/test-summary-report.md)
 
 ## Bilinen Sınırlar
 
