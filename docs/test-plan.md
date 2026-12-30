@@ -5,10 +5,10 @@
 | Alan | Değer |
 |---|---|
 | Doküman No | TP-SD-001 |
-| Sürüm | 0.3 |
+| Sürüm | 0.4 |
 | Hazırlayan | Seda K. |
 | Onaylayan | (Proje yöneticisi, örnek) |
-| Tarih | 18.12.2026 |
+| Tarih | 30.12.2026 |
 
 ## Değişiklik Geçmişi
 | Sürüm | Tarih | Değişiklik | Yazan |
@@ -16,6 +16,7 @@
 | 0.1 | 18.12.2026 | İlk taslak | Seda K. |
 | 0.2 | 18.12.2026 | Risk kaydı, varsayımlar, askıya alma kriterleri tamamlandı | Seda K. |
 | 0.3 | 18.12.2026 | Risk kaydına gereksinim/sahip/durum sütunları, 5.2a Otomasyon Yaklaşımı eklendi | Seda K. |
+| 0.4 | 30.12.2026 | Framework adı `test-automation-framework` olarak güncellendi | Seda K. |
 
 ---
 
@@ -49,7 +50,7 @@ Bu plan, SauceDemo web uygulamasının (https://www.saucedemo.com) fonksiyonel v
 | Öğe | Sürüm / Ortam |
 |---|---|
 | SauceDemo web arayüzü | Canlı demo sürümü (sürüm numarası yayınlanmıyor) |
-| Test otomasyon framework'ü | `telecom-test-automation-framework`, main dalı |
+| Test otomasyon framework'ü | `test-automation-framework`, main dalı |
 
 ### 2.2 Kapsam
 **Kapsam içi (In scope):**
