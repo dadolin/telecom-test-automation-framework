@@ -10,7 +10,7 @@ import java.util.List;
 
 public class InventoryPage extends BasePage {
 
-    private By sortDropdown = By.className("product_sort_container");
+    private final By sortDropdown = By.className("product_sort_container");
     private final By productsTitle = By.cssSelector("[data-test='title']");
     private static final String PRICE_BY_NAME = "//div[@class='inventory_item'][.//div[text()='%s']]//div[@class='inventory_item_price']";
     private static final String ADD_BUTTON_BY_NAME = "//div[@class='inventory_item'][.//div[text()='%s']]//button";
